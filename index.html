@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purrfect Universe Ltd. | Group Portfolio & Governance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .org-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .org-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .section-divider .line {
+            flex-grow: 1;
+            height: 1px;
+            background-color: #e2e8f0;
+        }
+        .hidden-view {
+            display: none;
+        }
+        .nav-link.active {
+            color: #6366f1;
+            border-bottom: 2px solid #6366f1;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-900 pb-20">
+
+    <!-- Navigation Header -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <span class="text-lg font-bold tracking-tight">PURRFECT<span class="text-indigo-600">UNIVERSE</span></span>
+            <div class="flex gap-4 md:gap-6 text-[9px] md:text-xs font-bold uppercase tracking-widest overflow-x-auto no-scrollbar">
+                <button onclick="switchView('portfolio')" id="nav-portfolio" class="nav-link active transition-colors hover:text-indigo-600 pb-1">Portfolio</button>
+                <button onclick="switchView('governance')" id="nav-governance" class="nav-link transition-colors hover:text-indigo-600 pb-1 text-nowrap">Governance</button>
+                <button onclick="switchView('investors')" id="nav-investors" class="nav-link transition-colors hover:text-indigo-600 pb-1 text-nowrap">Investors</button>
+                <button onclick="switchView('banking')" id="nav-banking" class="nav-link transition-colors hover:text-indigo-600 pb-1 text-nowrap">Banking & Credit</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="gradient-bg text-white py-20 px-6 text-center shadow-lg relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <circle cx="50" cy="50" r="40" stroke="white" stroke-width="0.5" fill="none" opacity="0.3" />
+                <path d="M0 50 Q 25 25 50 50 T 100 50" stroke="white" stroke-width="0.2" fill="none" />
+            </svg>
+        </div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="inline-block p-4 rounded-2xl bg-indigo-600 mb-6 shadow-2xl shadow-indigo-500/30">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h1 id="hero-title" class="text-4xl md:text-6xl font-bold tracking-tight mb-4 uppercase text-wrap">Purrfect Universe Ltd.</h1>
+            <p id="hero-subtitle" class="text-indigo-400 font-bold tracking-[0.3em] text-sm uppercase mb-6">Group Owner / Holding Company</p>
+            <p id="hero-description" class="max-w-2xl mx-auto text-slate-300 text-lg font-light leading-relaxed">
+                Overseeing a diversified portfolio across technology, health-tech, and infrastructure. We provide strategic direction and capital allocation while maintaining strict risk isolation for our subsidiaries.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 -mt-10 relative z-20">
+
+        <!-- VIEW: PORTFOLIO -->
+        <div id="view-portfolio">
+            <!-- Strategy Brief Cards -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-100">
+                    <div class="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center text-indigo-600 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-800">Capital Stewardship</h3>
+                    <p class="text-sm text-slate-500 mt-2 leading-relaxed">Strategic allocation of resources to drive long-term value creation across all business units.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-100">
+                    <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-800">Risk Isolation</h3>
+                    <p class="text-sm text-slate-500 mt-2 leading-relaxed">Independent operational structures ensuring cross-industry volatility remains contained per subsidiary.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-100">
+                    <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center text-amber-600 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9m3 3H5m11 3H9m5 3H7"/></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-800">Brand Governance</h3>
+                    <p class="text-sm text-slate-500 mt-2 leading-relaxed">Centralized stewardship of intellectual property and brand equity for group-wide consistency.</p>
+                </div>
+            </section>
+
+            <!-- 01. Innoverse Ecosystem Details -->
+            <section class="mb-20">
+                <div class="section-divider">
+                    <h2 class="text-2xl font-bold text-slate-800 tracking-tight flex items-center gap-3">
+                        <span class="text-indigo-600">01</span> Innoverse Technologies
+                    </h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Innoverse</h4>
+                                <span class="text-[9px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">B2C Brand</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Consumer tech and gadgets focusing on accessibility and modern tech adoption.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: General Consumers</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Innoverse Net</h4>
+                                <span class="text-[9px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">ISP</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Broadband and corporate internet with intelligent traffic optimization.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Home Users, SMEs</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Innoverse Cloud</h4>
+                                <span class="text-[9px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">IaaS</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Server hosting, VPS, and disaster recovery for businesses and developers.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Developers, Enterprises</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Innoverse Lab</h4>
+                                <span class="text-[9px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">R&D</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">R&D hub focused on networking, automation, and AI performance improvements.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Internal Teams</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Innoverse Secure</h4>
+                                <span class="text-[9px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Cybersecurity</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Solutions including firewalls, DDoS protection, and secure infrastructure.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: ISPs, Cloud Clients</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Innoverse Enterprise</h4>
+                                <span class="text-[9px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">B2B Solutions</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Custom IT and networking for large-scale corporate and government projects.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Corporations, Govt</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Innoverse Academy</h4>
+                                <span class="text-[9px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Training</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Technical talent development through certifications and internships.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Students, Professionals</div>
+                    </div>
+
+                    <div class="bg-indigo-600 p-5 rounded-2xl flex flex-col items-center justify-center text-center text-white">
+                        <p class="text-[10px] font-bold uppercase tracking-widest opacity-80 mb-2">Operational Goal</p>
+                        <p class="text-xs font-medium">Unified Innovation Hub</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02. Purrfect Software Ecosystem Details -->
+            <section class="mb-20">
+                <div class="section-divider">
+                    <h2 class="text-2xl font-bold text-slate-800 tracking-tight flex items-center gap-3">
+                        <span class="text-blue-500">02</span> Purrfect Software Ltd.
+                    </h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Proprietary Platforms</h4>
+                                <span class="text-[9px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Product</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Development of core scalable platforms owned entirely by the group.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Market Partners</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">IP Licensing</h4>
+                                <span class="text-[9px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Legal</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Monetization of software patents and proprietary logic via licensing.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Global Licensees</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Bespoke Engineering</h4>
+                                <span class="text-[9px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Services</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Custom software solutions built to solve specific industry problems.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Corporate Partners</div>
+                    </div>
+
+                    <div class="bg-blue-500 p-5 rounded-2xl flex flex-col items-center justify-center text-center text-white">
+                        <p class="text-[10px] font-bold uppercase tracking-widest opacity-80 mb-2">Core Focus</p>
+                        <p class="text-xs font-medium">IP Creation & Engineering</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 03. Motion Mechanics Structure -->
+            <section class="mb-20">
+                <div class="section-divider">
+                    <h2 class="text-2xl font-bold text-slate-800 tracking-tight flex items-center gap-3">
+                        <span class="text-rose-500">03</span> Motion Mechanics
+                    </h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Motion Rehab</h4>
+                                <span class="text-[9px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Clinical</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Injury recovery and physiotherapy utilizing advanced motion analysis.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Patients, Wellness</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Motion Performance</h4>
+                                <span class="text-[9px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Science</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Strength and mobility optimization for athletes through performance science.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Athletes, Professionals</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Motion Labs</h4>
+                                <span class="text-[9px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">R&D</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Research arm focused on innovations in movement science and motion data.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Internal Research</div>
+                    </div>
+
+                    <div class="bg-rose-500 p-5 rounded-2xl flex flex-col items-center justify-center text-center text-white">
+                        <p class="text-[10px] font-bold uppercase tracking-widest opacity-80 mb-2">Core Focus</p>
+                        <p class="text-xs font-medium">Movement & Recovery</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 04. Purrfect Holdings Ecosystem Details -->
+            <section class="mb-20">
+                <div class="section-divider">
+                    <h2 class="text-2xl font-bold text-slate-800 tracking-tight flex items-center gap-3">
+                        <span class="text-emerald-500">04</span> Purrfect Holdings Ltd.
+                    </h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Real Estate</h4>
+                                <span class="text-[9px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Portfolio</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Strategic acquisition and management of commercial and residential assets.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Tenants, Investors</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Construction</h4>
+                                <span class="text-[9px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Operations</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Direct oversight of construction projects and infrastructure builds.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Project Partners</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Asset Stewardship</h4>
+                                <span class="text-[9px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Management</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Maintenance and long-term valuation growth of physical infrastructure.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Stakeholders</div>
+                    </div>
+
+                    <div class="bg-emerald-500 p-5 rounded-2xl flex flex-col items-center justify-center text-center text-white">
+                        <p class="text-[10px] font-bold uppercase tracking-widest opacity-80 mb-2">Core Focus</p>
+                        <p class="text-xs font-medium">Assets & Infrastructure</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 05. Purrfect Hustle Ecosystem Details -->
+            <section class="mb-20">
+                <div class="section-divider">
+                    <h2 class="text-2xl font-bold text-slate-800 tracking-tight flex items-center gap-3">
+                        <span class="text-amber-500">05</span> Purrfect Hustle
+                    </h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Rapid Execution</h4>
+                                <span class="text-[9px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Agility</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Fast-track unit for projects requiring immediate deployment and testing.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Market Disruptors</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Niche Ventures</h4>
+                                <span class="text-[9px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Experimental</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Unconventional short-term ventures outside core group categories.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Niche Partners</div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-slate-800">Cross-Industry Lab</h4>
+                                <span class="text-[9px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Hybrid</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Exploring synergies between tech, construction, and wellness.</p>
+                        </div>
+                        <div class="text-[10px] font-medium text-slate-400 italic">Audience: Internal Innovation</div>
+                    </div>
+
+                    <div class="bg-amber-500 p-5 rounded-2xl flex flex-col items-center justify-center text-center text-white">
+                        <p class="text-[10px] font-bold uppercase tracking-widest opacity-80 mb-2">Core Focus</p>
+                        <p class="text-xs font-medium">Agility & Opportunity</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW: RISK & GOVERNANCE -->
+        <div id="view-governance" class="hidden-view space-y-16">
+            
+            <!-- Governance Intro -->
+            <section class="bg-white p-10 md:p-16 rounded-[2.5rem] border border-slate-200 shadow-sm text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-slate-900 tracking-tight">Accountability, Transparency, and Long-Term Stewardship</h2>
+                <p class="text-slate-600 leading-relaxed text-lg max-w-4xl mx-auto">
+                    At Purrfect Universe Ltd., governance is built around clarity, responsibility, and disciplined decision-making. Our group structure ensures every business operates with defined authority and strong ethical standards.
+                </p>
+            </section>
+
+            <!-- Governance Philosophy -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Our Governance Philosophy</h3>
+                    <p class="text-slate-600 leading-relaxed mb-6">We believe strong governance is essential to building durable businesses. Our approach balances central oversight with operational independence, allowing each company to move fast while remaining accountable.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-indigo-500"></div>
+                            <span class="text-sm font-medium">Protect stakeholders and long-term value</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-indigo-500"></div>
+                            <span class="text-sm font-medium">Reduce operational and financial risk</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-indigo-500"></div>
+                            <span class="text-sm font-medium">Maintain regulatory and ethical compliance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-8 rounded-3xl text-white">
+                    <h4 class="font-bold text-indigo-400 uppercase tracking-widest text-xs mb-6">Group Oversight Structure</h4>
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-indigo-500 pl-4">
+                            <h5 class="font-bold text-sm">Purrfect Universe Ltd. (Holding)</h5>
+                            <p class="text-xs text-slate-400 mt-1">Strategic direction, capital allocation, and group-wide governance frameworks.</p>
+                        </div>
+                        <div class="border-l-2 border-slate-700 pl-4">
+                            <h5 class="font-bold text-sm">Operating Companies (Subsidiaries)</h5>
+                            <p class="text-xs text-slate-400 mt-1">Independent execution, financial accountability, and regulatory compliance.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Risk Isolation & Internal Controls -->
+            <section class="bg-white p-10 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="text-2xl font-bold mb-8">Risk Isolation & Internal Controls</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-50 p-6 rounded-2xl">
+                        <h5 class="font-bold text-sm mb-2 text-indigo-600">Operational Risk</h5>
+                        <p class="text-xs text-slate-500 leading-relaxed">Issues in one company remain contained and do not affect other group entities.</p>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-2xl">
+                        <h5 class="font-bold text-sm mb-2 text-emerald-600">Financial Risk</h5>
+                        <p class="text-xs text-slate-500 leading-relaxed">Subsidiaries manage independent accounts; losses do not dilute group health.</p>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-2xl">
+                        <h5 class="font-bold text-sm mb-2 text-rose-600">Legal Risk</h5>
+                        <p class="text-xs text-slate-500 leading-relaxed">Obligations and disputes are confined to the involved entity, protecting assets.</p>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-2xl">
+                        <h5 class="font-bold text-sm mb-2 text-amber-600">Tax Separation</h5>
+                        <p class="text-xs text-slate-500 leading-relaxed">Independent filings ensuring regulatory clarity and clean audits.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ethics & Compliance -->
+            <section class="bg-slate-50 p-10 rounded-3xl text-center">
+                <h3 class="text-2xl font-bold mb-6">Ethics & Compliance</h3>
+                <p class="text-slate-600 text-sm max-w-3xl mx-auto mb-8">All group companies operate under shared ethical principles, ensuring fair dealing with customers, employees, and partners globally.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="bg-white px-4 py-2 rounded-full border border-slate-200 text-xs font-bold">Regulatory Adherence</span>
+                    <span class="bg-white px-4 py-2 rounded-full border border-slate-200 text-xs font-bold">Data Privacy & Security</span>
+                    <span class="bg-white px-4 py-2 rounded-full border border-slate-200 text-xs font-bold">Zero Tolerance Policy</span>
+                </div>
+            </section>
+
+            <!-- Final Summary "In Short" -->
+            <section class="bg-slate-900 text-white p-16 rounded-[3rem] text-center relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-indigo-500 to-transparent"></div>
+                <div class="max-w-3xl mx-auto relative z-10">
+                    <h4 class="text-indigo-400 font-bold uppercase tracking-[0.4em] text-[10px] mb-8">In Summary</h4>
+                    <p class="text-2xl md:text-3xl font-light leading-relaxed">
+                        Strong governance allows innovation to thrive—without compromising <span class="text-indigo-400 font-medium">responsibility, stability, or trust.</span>
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW: INVESTOR RELATIONS -->
+        <div id="view-investors" class="hidden-view space-y-16">
+            
+            <!-- Investor Relations Intro -->
+            <section class="bg-white p-10 md:p-16 rounded-[2.5rem] border border-slate-200 shadow-sm text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-slate-900 tracking-tight">Building Sustainable Value Through Disciplined Growth</h2>
+                <p class="text-slate-600 leading-relaxed text-lg max-w-4xl mx-auto">
+                    Purrfect Universe Ltd. is a diversified holding company focused on building long-term value across technology, software, health-tech, infrastructure, and experimental ventures. Our approach is centered on transparency and disciplined capital allocation.
+                </p>
+            </section>
+
+            <!-- Investment Philosophy & Structure -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200">
+                    <h3 class="text-2xl font-bold mb-6 text-slate-800">Our Investment Philosophy</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-2xl">
+                            <div class="text-indigo-600"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                            <div>
+                                <h5 class="text-xs font-bold uppercase tracking-widest text-slate-800">Growth Markets</h5>
+                                <p class="text-xs text-slate-500">Structurally growing industrial sectors.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-2xl">
+                            <div class="text-indigo-600"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                            <div>
+                                <h5 class="text-xs font-bold uppercase tracking-widest text-slate-800">Operational focus</h5>
+                                <p class="text-xs text-slate-500">Clear accountability and benchmarks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white p-8 rounded-3xl flex flex-col justify-center">
+                    <h3 class="text-2xl font-bold mb-4">Long-Term Vision</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed italic">"We measure success not only by growth, but by durability, transparency, and trust."</p>
+                    <div class="mt-8 border-t border-white/10 pt-6">
+                        <p class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest mb-2">Contact IR</p>
+                        <p class="text-sm font-medium">investors@purrfectuniverse.com</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW: BANKING & CREDIT -->
+        <div id="view-banking" class="hidden-view space-y-16">
+            
+            <!-- Banking Profile Intro -->
+            <section class="bg-white p-10 md:p-16 rounded-[2.5rem] border border-slate-200 shadow-sm">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 text-slate-900 tracking-tight">Banking & Credit Profile</h2>
+                    <p class="text-slate-600 leading-relaxed text-lg mb-8">
+                        Purrfect Universe Ltd. is a diversified holding company overseeing multiple independently operated businesses. The group follows a structured holding-company model designed to ensure <span class="text-indigo-600 font-semibold">financial discipline, risk isolation, and operational clarity.</span>
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Financing Purpose</p>
+                            <p class="text-xs text-slate-700">Infrastructure acquisition & business expansion support.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Repayment capacity</p>
+                            <p class="text-xs text-slate-700">Supported by diversified operating cash flows & asset backing.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Revenue & Structure -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200">
+                    <h3 class="text-2xl font-bold mb-6 text-slate-800">Revenue & Cash Flow Model</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2"></div>
+                            <p class="text-sm text-slate-600">Revenue is generated at the subsidiary level based on operational activities.</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2"></div>
+                            <p class="text-sm text-slate-600">Operating companies manage their own expenses, receivables, and payables.</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2"></div>
+                            <p class="text-sm text-slate-600">Profitable subsidiaries upstream funds via dividends or inter-company agreements.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white p-8 rounded-3xl">
+                    <h3 class="text-2xl font-bold mb-6">Financial Governance & Controls</h3>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span>Separate accounting per entity</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span>Regular internal financial reviews</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span>Clear authorization limits</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </li>
+                        <li class="flex justify-between items-center pb-2">
+                            <span>Conservative leverage approach</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Risk isolation for Lenders -->
+            <section class="bg-indigo-50 p-10 rounded-3xl border border-indigo-100">
+                <h3 class="text-2xl font-bold mb-8 text-indigo-900">Risk Isolation & Credit Protection</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <h5 class="font-bold text-indigo-800 text-sm mb-3 uppercase tracking-wider">Operational</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Challenges in one subsidiary do not affect other businesses or the holding entity.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <h5 class="font-bold text-indigo-800 text-sm mb-3 uppercase tracking-wider">Financial</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Losses are contained within operating entities; asset-heavy businesses are separated.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <h5 class="font-bold text-indigo-800 text-sm mb-3 uppercase tracking-wider">Legal</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">Legal obligations remain entity-specific, significantly reducing systemic exposure.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Asset Security -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-slate-800">Asset Ownership & Security</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white border border-slate-100 rounded-xl shadow-sm">
+                            <span class="text-[10px] font-bold text-emerald-600 uppercase">Physical Assets & Real Estate</span>
+                            <p class="text-xs font-semibold text-slate-800">Purrfect Holdings Ltd.</p>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-100 rounded-xl shadow-sm">
+                            <span class="text-[10px] font-bold text-blue-600 uppercase">Software & IP Assets</span>
+                            <p class="text-xs font-semibold text-slate-800">Purrfect Software Ltd.</p>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-100 rounded-xl shadow-sm">
+                            <span class="text-[10px] font-bold text-indigo-600 uppercase">Technology Infrastructure</span>
+                            <p class="text-xs font-semibold text-slate-800">Operating Subsidiaries</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200">
+                    <h3 class="text-xl font-bold mb-6 text-slate-800">Banking Relationship Philosophy</h3>
+                    <p class="text-sm text-slate-500 mb-6 leading-relaxed">We value long-term relationships with financial institutions based on transparency, compliance, and predictable financial behavior.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] bg-white border border-slate-200 px-3 py-1 rounded-full font-bold text-slate-600">Responsible Growth</span>
+                        <span class="text-[10px] bg-white border border-slate-200 px-3 py-1 rounded-full font-bold text-slate-600">Clean Records</span>
+                        <span class="text-[10px] bg-white border border-slate-200 px-3 py-1 rounded-full font-bold text-slate-600">Clear Communication</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Banking Contact -->
+            <section class="bg-slate-900 text-white p-12 rounded-[2.5rem] flex flex-col md:flex-row items-center justify-between gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">Banking & Credit Contact</h3>
+                    <p class="text-slate-400 text-sm">Purrfect Universe Ltd. Group Treasury & Finance</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 p-6 rounded-2xl min-w-[300px] space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="text-indigo-400"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                        <span class="text-sm font-medium">finance@purrfectuniverse.com</span>
+                    </div>
+                    <p class="text-[10px] uppercase font-bold text-slate-500 tracking-tighter">Attn: Business Expansion / Asset Development</p>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-slate-900 text-white py-16 px-6 mt-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-slate-800 pb-12 mb-12">
+            <div class="md:col-span-1">
+                <span class="text-xl font-bold tracking-tight">PURRFECT<span class="text-indigo-500">UNIVERSE</span></span>
+                <p class="text-slate-400 text-xs mt-4 leading-relaxed">Ultimate Holding Company overseeing a diversified portfolio with clear risk isolation.</p>
+            </div>
+            <div>
+                <h5 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-6">Operations</h5>
+                <ul class="text-sm text-slate-400 space-y-3">
+                    <li><button onclick="switchView('portfolio')" class="hover:text-indigo-400 text-left">Group Portfolio</button></li>
+                    <li><button onclick="switchView('governance')" class="hover:text-indigo-400 text-left">Governance</button></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-6">Partners</h5>
+                <ul class="text-sm text-slate-400 space-y-3">
+                    <li><button onclick="switchView('investors')" class="hover:text-indigo-400 text-left">Investor Relations</button></li>
+                    <li><button onclick="switchView('banking')" class="hover:text-indigo-400 text-left">Banking Profile</button></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-6">Contact</h5>
+                <ul class="text-sm text-slate-400 space-y-1">
+                    <li class="text-[11px] opacity-70">investors@purrfectuniverse.com</li>
+                    <li class="text-[11px] opacity-70">finance@purrfectuniverse.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-slate-500 text-[10px] font-bold uppercase tracking-widest">
+            <span>© 2025 Purrfect Universe Ltd. | Built for Stability. Designed for Scale.</span>
+        </div>
+    </footer>
+
+    <script>
+        function switchView(view) {
+            const views = {
+                'portfolio': {
+                    id: 'view-portfolio',
+                    title: "PURRFECT UNIVERSE LTD.",
+                    subtitle: "Group Owner / Holding Company",
+                    desc: "Overseeing a diversified portfolio across technology, health-tech, and infrastructure. We provide strategic direction and capital allocation while maintaining strict risk isolation."
+                },
+                'governance': {
+                    id: 'view-governance',
+                    title: "Risk Isolation & Governance",
+                    subtitle: "Built for Stability. Designed for Scale.",
+                    desc: "At Purrfect Universe Ltd., we operate a structured holding-company model designed to protect stakeholders, ensure operational clarity, and support long-term growth."
+                },
+                'investors': {
+                    id: 'view-investors',
+                    title: "Investor Relations",
+                    subtitle: "Building Sustainable Value Through Disciplined Growth",
+                    desc: "Purrfect Universe Ltd. is a diversified holding company focused on building long-term value across technology, software, health-tech, infrastructure, and experimental ventures."
+                },
+                'banking': {
+                    id: 'view-banking',
+                    title: "Banking & Credit Profile",
+                    subtitle: "Purrfect Universe Ltd. | Group Finance",
+                    desc: "A diversified holding company overseeing multiple independently operated businesses with structured legal frameworks designed for lender protection and financial transparency."
+                }
+            };
+            
+            // Elements
+            const heroTitle = document.getElementById('hero-title');
+            const heroSubtitle = document.getElementById('hero-subtitle');
+            const heroDescription = document.getElementById('hero-description');
+
+            // Reset all views and links
+            Object.keys(views).forEach(key => {
+                document.getElementById('view-' + key).classList.add('hidden-view');
+                document.getElementById('nav-' + key).classList.remove('active');
+            });
+
+            // Set active
+            const config = views[view];
+            document.getElementById(config.id).classList.remove('hidden-view');
+            document.getElementById('nav-' + view).classList.add('active');
+            
+            heroTitle.innerText = config.title;
+            heroSubtitle.innerText = config.subtitle;
+            heroDescription.innerText = config.desc;
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>
